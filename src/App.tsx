@@ -24,19 +24,65 @@ function App() {
     },
     {
       Header: 'Status',
-      accessor: 'Status',
+      accessor: 'status',
       hAlign: TextAlign.Center,
       disableFilters: true,
       width: 200,
+      aggregate: (_, aggregatedValues: string[]) => {
+        const uniqueValues = new Set(aggregatedValues);
+        if(uniqueValues.has('not_started'))
+          return 'not_started';
+        if (uniqueValues.has('in_progress'))
+          return 'in_progress';
+        return 'finished';
+      },
     },
     {
-      Header: 'Other',
-      accessor: 'other',
+      Header: 'Missing work',
+      accessor: 'missingWork',
       hAlign: TextAlign.Center,
       disableFilters: true,
       width: 200,
+      Cell: (props) => {
+        const isWorkflowFinished =
+            props.cell.row.values.status === 'finished';
+        return isWorkflowFinished ? 'all finished' : props.value;
+      },
     },
   ];
+
+  const data: any[] = [
+    {
+      targetLanguage: 'pt-BR',
+      fileName: 'text3',
+      status: 'finished',
+      missingWork: 3
+    },
+    {
+      targetLanguage: 'pt-BR',
+      fileName: 'text1',
+      status: 'in_progress',
+      missingWork: 5
+    },
+    {
+      targetLanguage: 'pt-BR',
+      fileName: 'text2',
+      status: 'not_started',
+      missingWork: 3
+    },
+    {
+      targetLanguage: 'en-US',
+      fileName: 'text1',
+      status: 'finished',
+      missingWork: 3
+    },
+    {
+      targetLanguage: 'en-US',
+      fileName: 'text2',
+      status: 'finished',
+      missingWork: 0
+    }
+  ]
   
   return (
     <>
