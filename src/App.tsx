@@ -55,12 +55,6 @@ function App() {
   const data: any[] = [
     {
       targetLanguage: 'pt-BR',
-      fileName: 'text3',
-      status: 'finished',
-      missingWork: 3
-    },
-    {
-      targetLanguage: 'pt-BR',
       fileName: 'text1',
       status: 'in_progress',
       missingWork: 5
@@ -88,7 +82,13 @@ function App() {
       fileName: 'text2',
       status: 'finished',
       missingWork: 0
-    }
+    },
+    {
+      targetLanguage: 'pt-BR',
+      fileName: 'text3',
+      status: 'finished',
+      missingWork: 3
+    },
   ]
   
   return (
