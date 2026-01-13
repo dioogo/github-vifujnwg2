@@ -48,6 +48,7 @@ function App() {
             props.cell.row.values.status === 'finished';
         return isWorkflowFinished ? 'all finished' : props.value;
       },
+      aggregate: 'sum',
     },
   ];
 
@@ -67,6 +68,12 @@ function App() {
     {
       targetLanguage: 'pt-BR',
       fileName: 'text2',
+      status: 'not_started',
+      missingWork: 3
+    },
+    {
+      targetLanguage: 'pt-BR',
+      fileName: 'text4',
       status: 'not_started',
       missingWork: 3
     },
